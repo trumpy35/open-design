@@ -1,0 +1,27 @@
+import type { FilterOperationDef } from '../types';
+
+export const FILTER_OPERATIONS: readonly FilterOperationDef[] = [
+  { kind: 'exposure', label: 'Exposure', isAiOperation: false },
+  { kind: 'curves', label: 'Curves', isAiOperation: false },
+  { kind: 'hsl', label: 'HSL', isAiOperation: false },
+  { kind: 'white-balance', label: 'White Balance', isAiOperation: false },
+  { kind: 'skin-tone', label: 'Skin Tone', isAiOperation: false },
+  { kind: 'film-emulation', label: 'Film Emulation', isAiOperation: false },
+  { kind: 'ai-face-enhance', label: 'AI Face Enhancement', isAiOperation: true },
+  { kind: 'ai-upscale', label: 'AI Upscaling', isAiOperation: true },
+  { kind: 'noise-reduction', label: 'Noise Reduction', isAiOperation: false },
+  { kind: 'clarity', label: 'Clarity', isAiOperation: false },
+  { kind: 'sharpen', label: 'Final Sharpen', isAiOperation: false },
+  { kind: 'glow', label: 'Glow', isAiOperation: false },
+  { kind: 'bloom', label: 'Bloom', isAiOperation: false },
+  { kind: 'halation', label: 'Halation', isAiOperation: false },
+  { kind: 'chromatic-aberration', label: 'Chromatic Aberration', isAiOperation: false },
+  { kind: 'grain', label: 'Grain', isAiOperation: false },
+  { kind: 'film-dust', label: 'Film Dust', isAiOperation: false },
+  { kind: 'film-fade', label: 'Film Fade', isAiOperation: false },
+  { kind: 'split-toning', label: 'Split Toning', isAiOperation: false },
+  { kind: 'vignette', label: 'Vignette', isAiOperation: false },
+  { kind: 'lens-blur', label: 'Lens Blur', isAiOperation: false },
+  { kind: 'mask', label: 'Mask', isAiOperation: false },
+  { kind: 'lut', label: 'LUT', isAiOperation: false },
+];

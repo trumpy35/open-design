@@ -8,6 +8,7 @@ Follow the root `AGENTS.md` first. This file only records module-level boundarie
 - `apps/daemon`: Express + SQLite local daemon and `od` bin. It owns REST/SSE APIs, agent CLI spawning, skills, design systems, artifact persistence, static serving, and daemon-managed data. Before describing or changing daemon data paths, read the root `AGENTS.md` section **Daemon data directory contract**; it is mandatory and must not be restated here.
 - `apps/desktop`: Electron shell. Desktop does not guess the web port; it reads runtime status through sidecar IPC and opens the reported web URL.
 - `apps/packaged`: Thin packaged Electron runtime entry. It starts packaged daemon/web sidecars, registers the `od://` entry protocol, and delegates desktop host behavior to `apps/desktop`.
+- `apps/filter-studio`: Standalone scaffold for a separate product (an AI-assisted photo/video filter editor), not part of the Open Design daemon/web/desktop stack. It does not import `packages/contracts`, does not call `apps/daemon`, and is exempt from the root `AGENTS.md` capability-exposure (UI/CLI dual-track) rule, which governs Open Design's own daemon-backed capabilities. Read `apps/filter-studio/README.md` for what is real (the AI Filters layer-stack editor) versus stubbed (everything else, including all AI/GPU inference).
 
 ## Daemon layout
 

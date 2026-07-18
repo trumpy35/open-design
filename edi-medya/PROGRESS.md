@@ -1,0 +1,43 @@
+# Edi Medya Yeni Site — PROGRESS
+
+Loop protokolü: PLANLA → UYGULA → DOĞRULA (php -l + render) → İŞARETLE
+
+Canlı site: https://edimedya.com (aktif) — canonical: non-www, https.
+
+## Sprint 1 — DB + panel iskeleti + ünlü CRUD + sıralama
+- [x] DB şeması (`db/schema.sql`): unluler, hizmetler, sayfalar, ayarlar, kullanicilar
+- [x] Seed verisi (`db/seed.sql`): ayarlar, örnek hizmetler, sabit sayfalar, admin kullanıcı
+- [x] Çekirdek include'lar: config, db (PDO), functions (foto işleme, KVKK invariantı), seo
+- [x] Panel iskeleti: login (password_hash + CSRF), layout, dashboard
+- [x] Ünlü CRUD: liste, ekle/düzenle, pasifleştir
+- [x] FOTO YÜKLEME: min çözünürlük reddi, orijinal saklama, grid + detay boyutları
+      sunucuda üretim (GD, WebP; WebP yoksa JPEG fallback)
+- [x] SIRALAMA: sürükle-bırak (vanilla JS) + AJAX `sira` kaydı (`yonetim/ajax/sirala.php`)
+- [x] KVKK güvencesi: `izin_tarihi` boşsa aktif=1 yapılamaz (panel reddi + SQL sorgu invariantı)
+
+## Sprint 2 — Ön yüz
+- [x] Anasayfa: hero + ünlü grid (sira ASC, aktif=1, izin_tarihi dolu)
+- [x] Ünlü detay sayfası (slug bazlı, Person JSON-LD)
+- [x] Lazy-load (`loading="lazy"`, ilk satır eager) + WebP + `srcset`
+- [x] Mobil öncelikli grid: mobil 2 kolon, desktop 3-4 kolon
+
+## Sprint 3 — Hizmetler/iletişim/sayfalar + SEO/GEO
+- [x] Hizmetler sayfası + panel CRUD
+- [x] Sabit sayfa (sayfa.php, slug bazlı) + panel CRUD (meta alanlarıyla)
+- [x] İletişim sayfası (ayarlar'dan iletişim + sosyal linkler)
+- [x] SEO katmanı: meta description tüm sayfalarda, Organization JSON-LD (tüm sayfalar),
+      Person JSON-LD (ünlü detay), canonical, OG etiketleri
+- [x] robots.txt (AI botlarına açık), llms.txt, sitemap.php (dinamik XML)
+- [x] .htaccess: www→non-www 301, https yönlendirme, temiz URL (unlu/{slug}, sayfa/{slug})
+
+## Sprint 4 — Hız + test + deploy
+- [x] LCP hedefi: < 2.5s — hero görseli `fetchpriority="high"` + preload, geri kalan lazy
+- [x] `php -l` tüm dosyalar
+- [x] Render smoke testi (SQLite ile: anasayfa, detay, panel login, KVKK reddi, sıralama AJAX)
+- [ ] Canlıya deploy — **ONAY NOKTASI** (edimedya.com aktif; geçiş planı README'de)
+
+## Onay bekleyenler
+- DB şeması kilidi (schema.sql incelemesi)
+- Tasarım: onaylı mockup elimizde yok — mevcut tasarım nötr/foto odaklı; mockup gelince
+  piksel hizalama turu yapılacak (sapma onaya gelir)
+- Canlıya deploy

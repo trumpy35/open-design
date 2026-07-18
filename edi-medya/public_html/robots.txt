@@ -1,0 +1,30 @@
+# Edi Medya — AI botlarına açık (GEO)
+User-agent: *
+Allow: /
+Disallow: /yonetim/
+Disallow: /inc/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /yonetim/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+Disallow: /yonetim/
+
+Sitemap: https://edimedya.com/sitemap.xml

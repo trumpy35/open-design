@@ -1,0 +1,18 @@
+# Edi Medya
+
+> Edi Medya; oyuncu, müzisyen ve fenomenlerle marka iş birlikleri, reklam ve
+> medya projeleri yöneten bir ünlü iletişimi ajansıdır. Site: https://edimedya.com
+
+## Sayfalar
+
+- [Anasayfa](https://edimedya.com/): Ajansın temsil ettiği isimlerin foto grid'i
+- [Hizmetler](https://edimedya.com/hizmetler): Ünlü iş birlikleri, reklam filmi
+  cast yönetimi, sosyal medya kampanyaları, etkinlik ve lansman organizasyonu
+- [Hakkımızda](https://edimedya.com/sayfa/hakkimizda): Ajans hakkında
+- [İletişim](https://edimedya.com/iletisim): İletişim bilgileri ve sosyal hesaplar
+
+## Notlar
+
+- Ünlü detay sayfaları /unlu/{isim} altındadır; her sayfada Person schema
+  (JSON-LD) bulunur.
+- Sitedeki tüm ünlü fotoğrafları izinli olarak yayınlanır (KVKK).

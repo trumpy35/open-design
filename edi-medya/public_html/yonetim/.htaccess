@@ -1,0 +1,5 @@
+# Panel: arama motorlarına kapalı, dizin listesi yok
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

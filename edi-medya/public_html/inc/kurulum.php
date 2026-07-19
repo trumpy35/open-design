@@ -9,6 +9,7 @@ function veritabaniKur(PDO $pdo): void
 {
     $var = $pdo->query("SELECT name FROM sqlite_master WHERE type='table' AND name='unluler'")->fetch();
     if ($var) {
+        veritabaniGoc($pdo);
         return;
     }
 
@@ -47,6 +48,7 @@ function veritabaniKur(PDO $pdo): void
         meta_title TEXT,
         meta_description TEXT,
         aktif INTEGER NOT NULL DEFAULT 1,
+        menude INTEGER NOT NULL DEFAULT 0,
         updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )");
 
@@ -84,13 +86,23 @@ function veritabaniKur(PDO $pdo): void
     $hizmet->execute(['Sosyal Medya Kampanyaları', 'Fenomen ve ünlülerle sosyal medya kampanya kurgusu ve yürütmesi.', 'megafon', 3]);
     $hizmet->execute(['Etkinlik & Lansman', 'Etkinlik, davet ve lansmanlarda ünlü katılımı organizasyonu.', 'sahne', 4]);
 
-    $sayfa = $pdo->prepare('INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif) VALUES (?,?,?,?,?,1)');
+    $sayfa = $pdo->prepare('INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif, menude) VALUES (?,?,?,?,?,1,?)');
     $sayfa->execute(['hakkimizda', 'Hakkımızda',
         '<p>Edi Medya, markalar ile ünlüler arasında köprü kuran bir iletişim ajansıdır.</p>',
         'Hakkımızda | Edi Medya',
-        'Edi Medya kimdir? Ünlü iletişimi ve medya ajansı olarak markalara sunduğumuz hizmetler ve yaklaşımımız.']);
+        'Edi Medya kimdir? Ünlü iletişimi ve medya ajansı olarak markalara sunduğumuz hizmetler ve yaklaşımımız.', 1]);
     $sayfa->execute(['kvkk', 'KVKK Aydınlatma Metni',
         '<p>Kişisel verilerin korunması kapsamındaki aydınlatma metni bu sayfada yayınlanır.</p>',
         'KVKK Aydınlatma Metni | Edi Medya',
-        'Edi Medya KVKK aydınlatma metni: kişisel verilerin işlenmesi, saklanması ve haklarınız.']);
+        'Edi Medya KVKK aydınlatma metni: kişisel verilerin işlenmesi, saklanması ve haklarınız.', 0]);
+}
+
+/** Var olan SQLite kurulumlarına geriye dönük kolon ekler (idempotent). */
+function veritabaniGoc(PDO $pdo): void
+{
+    $kolonlar = array_column($pdo->query('PRAGMA table_info(sayfalar)')->fetchAll(), 'name');
+    if (!in_array('menude', $kolonlar, true)) {
+        $pdo->exec('ALTER TABLE sayfalar ADD COLUMN menude INTEGER NOT NULL DEFAULT 0');
+        $pdo->exec("UPDATE sayfalar SET menude = 1 WHERE slug = 'hakkimizda'");
+    }
 }

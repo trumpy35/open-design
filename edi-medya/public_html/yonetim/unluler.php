@@ -33,7 +33,7 @@ panelBasi('Ünlüler & Sıralama');
   <span id="sira-durum" class="p-sira-durum" role="status" aria-live="polite"></span>
 </p>
 
-<ul id="unlu-liste" class="p-unlu-liste" data-csrf="<?php echo e(csrf_token()); ?>">
+<ul id="unlu-liste" class="p-unlu-liste p-siralanabilir" data-tablo="unluler" data-durum="sira-durum" data-csrf="<?php echo e(csrf_token()); ?>">
   <?php foreach ($unluler as $u):
       $yayinda = $u['aktif'] && yayinaAlinabilir($u['izin_tarihi']); ?>
   <li class="p-unlu<?php echo $yayinda ? '' : ' p-unlu-pasif'; ?>" draggable="true" data-id="<?php echo $u['id']; ?>">

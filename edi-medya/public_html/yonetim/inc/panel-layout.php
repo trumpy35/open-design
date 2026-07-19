@@ -25,6 +25,7 @@ function panelBasi(string $baslik): void
     <a href="/yonetim/hizmetler.php">Hizmetler</a>
     <a href="/yonetim/sayfalar.php">Sayfalar</a>
     <a href="/yonetim/ayarlar.php">Ayarlar</a>
+    <a href="/yonetim/profil.php">Profil &amp; Şifre</a>
   </nav>
   <div class="p-yan-alt">
     <a href="/" target="_blank" rel="noopener">Siteyi gör ↗</a>

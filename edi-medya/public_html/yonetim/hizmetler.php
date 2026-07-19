@@ -45,10 +45,12 @@ panelBasi('Hizmetler');
 ?>
 <div class="p-iki-kolon">
 <section>
-  <ul class="p-liste">
+  <p class="p-not">Sürükleyip bırakarak sıralayın; sıra anında kaydedilir.
+    <span id="hizmet-sira-durum" class="p-sira-durum" role="status" aria-live="polite"></span></p>
+  <ul class="p-liste p-siralanabilir" data-tablo="hizmetler" data-durum="hizmet-sira-durum" data-csrf="<?php echo e(csrf_token()); ?>">
     <?php foreach ($hizmetler as $h): ?>
-    <li>
-      <span><strong><?php echo e($h['baslik']); ?></strong>
+    <li draggable="true" data-id="<?php echo $h['id']; ?>">
+      <span><span class="p-tut" aria-hidden="true">⠿</span> <strong><?php echo e($h['baslik']); ?></strong>
         <span class="p-rozet <?php echo $h['aktif'] ? 'p-rozet-ok' : ''; ?>"><?php echo $h['aktif'] ? 'aktif' : 'pasif'; ?></span></span>
       <span class="p-islemler">
         <a href="/yonetim/hizmetler.php?id=<?php echo $h['id']; ?>">Düzenle</a>

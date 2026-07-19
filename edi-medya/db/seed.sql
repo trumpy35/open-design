@@ -27,6 +27,6 @@ INSERT INTO hizmetler (baslik, aciklama, ikon, sira, aktif) VALUES
   ('Sosyal Medya Kampanyaları', 'Fenomen ve ünlülerle sosyal medya kampanya kurgusu ve yürütmesi.', 'megafon', 3, 1),
   ('Etkinlik & Lansman', 'Etkinlik, davet ve lansmanlarda ünlü katılımı organizasyonu.', 'sahne', 4, 1);
 
-INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif) VALUES
-  ('hakkimizda', 'Hakkımızda', '<p>Edi Medya, markalar ile ünlüler arasında köprü kuran bir iletişim ajansıdır.</p>', 'Hakkımızda | Edi Medya', 'Edi Medya kimdir? Ünlü iletişimi ve medya ajansı olarak markalara sunduğumuz hizmetler ve yaklaşımımız.', 1),
-  ('kvkk', 'KVKK Aydınlatma Metni', '<p>Kişisel verilerin korunması kapsamındaki aydınlatma metni bu sayfada yayınlanır.</p>', 'KVKK Aydınlatma Metni | Edi Medya', 'Edi Medya KVKK aydınlatma metni: kişisel verilerin işlenmesi, saklanması ve haklarınız.', 1);
+INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif, menude) VALUES
+  ('hakkimizda', 'Hakkımızda', '<p>Edi Medya, markalar ile ünlüler arasında köprü kuran bir iletişim ajansıdır.</p>', 'Hakkımızda | Edi Medya', 'Edi Medya kimdir? Ünlü iletişimi ve medya ajansı olarak markalara sunduğumuz hizmetler ve yaklaşımımız.', 1, 1),
+  ('kvkk', 'KVKK Aydınlatma Metni', '<p>Kişisel verilerin korunması kapsamındaki aydınlatma metni bu sayfada yayınlanır.</p>', 'KVKK Aydınlatma Metni | Edi Medya', 'Edi Medya KVKK aydınlatma metni: kişisel verilerin işlenmesi, saklanması ve haklarınız.', 1, 0);

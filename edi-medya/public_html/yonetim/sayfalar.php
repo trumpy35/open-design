@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $metaTitle = trim($_POST['meta_title'] ?? '');
     $metaDesc = trim($_POST['meta_description'] ?? '');
     $aktif = isset($_POST['aktif']) ? 1 : 0;
+    $menude = isset($_POST['menude']) ? 1 : 0;
 
     if ($baslik === '') {
         flash('hata', 'Başlık zorunludur.');
@@ -21,12 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ((int)$st->fetchColumn() > 0) {
             flash('hata', "'$slug' adresi başka bir sayfada kullanılıyor.");
         } elseif ($id > 0) {
-            db()->prepare('UPDATE sayfalar SET slug=?, baslik=?, icerik=?, meta_title=?, meta_description=?, aktif=?, updated_at=CURRENT_TIMESTAMP WHERE id=?')
-                ->execute([$slug, $baslik, $icerik, $metaTitle, $metaDesc, $aktif, $id]);
+            db()->prepare('UPDATE sayfalar SET slug=?, baslik=?, icerik=?, meta_title=?, meta_description=?, aktif=?, menude=?, updated_at=CURRENT_TIMESTAMP WHERE id=?')
+                ->execute([$slug, $baslik, $icerik, $metaTitle, $metaDesc, $aktif, $menude, $id]);
             flash('mesaj', 'Sayfa güncellendi.');
         } else {
-            db()->prepare('INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif) VALUES (?,?,?,?,?,?)')
-                ->execute([$slug, $baslik, $icerik, $metaTitle, $metaDesc, $aktif]);
+            db()->prepare('INSERT INTO sayfalar (slug, baslik, icerik, meta_title, meta_description, aktif, menude) VALUES (?,?,?,?,?,?,?)')
+                ->execute([$slug, $baslik, $icerik, $metaTitle, $metaDesc, $aktif, $menude]);
             flash('mesaj', 'Sayfa eklendi.');
         }
     }
@@ -78,6 +79,9 @@ panelBasi('Sayfalar');
     </label>
     <label class="p-onay">
       <input type="checkbox" name="aktif" value="1" <?php echo ($duzenle['aktif'] ?? 1) ? 'checked' : ''; ?>> Aktif
+    </label>
+    <label class="p-onay">
+      <input type="checkbox" name="menude" value="1" <?php echo !empty($duzenle['menude']) ? 'checked' : ''; ?>> Üst menüde göster
     </label>
     <div class="p-arac">
       <button type="submit" class="p-btn">Kaydet</button>

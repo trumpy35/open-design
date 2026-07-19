@@ -1,7 +1,8 @@
 <?php
 /**
- * Sürükle-bırak sıralama kaydı.
- * POST JSON: {"sira": [id, id, id, ...]} — dizideki konum = yeni sira değeri.
+ * Sürükle-bırak sıralama kaydı (tablo bazlı, whitelist'li).
+ * POST JSON: {"tablo": "unluler"|"hizmetler", "sira": [id, id, ...]}
+ *            — dizideki konum = yeni sira değeri; tablo verilmezse "unluler".
  * CSRF: X-CSRF başlığı. Dönüş: {"ok":true} veya {"ok":false,"hata":"..."}.
  */
 
@@ -22,6 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 csrf_dogrula();
 
 $govde = json_decode(file_get_contents('php://input'), true);
+$tablo = $govde['tablo'] ?? 'unluler';
+if (!in_array($tablo, ['unluler', 'hizmetler'], true)) {
+    http_response_code(400);
+    echo json_encode(['ok' => false, 'hata' => 'Geçersiz tablo.']);
+    exit;
+}
 $idler = $govde['sira'] ?? null;
 if (!is_array($idler) || $idler === [] || array_filter($idler, fn($v) => !is_int($v) && !ctype_digit((string)$v))) {
     http_response_code(400);
@@ -32,7 +39,7 @@ if (!is_array($idler) || $idler === [] || array_filter($idler, fn($v) => !is_int
 $pdo = db();
 $pdo->beginTransaction();
 try {
-    $st = $pdo->prepare('UPDATE unluler SET sira = ? WHERE id = ?');
+    $st = $pdo->prepare("UPDATE $tablo SET sira = ? WHERE id = ?");
     foreach (array_values($idler) as $konum => $unluId) {
         $st->execute([$konum + 1, (int)$unluId]);
     }

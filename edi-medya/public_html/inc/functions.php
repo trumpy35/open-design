@@ -93,6 +93,18 @@ function yayindakiUnlu(string $slug): ?array
     return $row ?: null;
 }
 
+/** Üst menüde gösterilecek sayfalar (panelden 'menude' işaretiyle yönetilir). */
+function menuSayfalari(): array
+{
+    return db()->query('SELECT slug, baslik FROM sayfalar WHERE aktif = 1 AND menude = 1 ORDER BY baslik ASC')->fetchAll();
+}
+
+/** Footer'da listelenecek tüm aktif sayfalar. */
+function aktifSayfalar(): array
+{
+    return db()->query('SELECT slug, baslik FROM sayfalar WHERE aktif = 1 ORDER BY baslik ASC')->fetchAll();
+}
+
 /* ---------------------------------------------------------------------------
  * Foto işleme (GD)
  * -------------------------------------------------------------------------*/
@@ -209,6 +221,35 @@ function gorselYaz($im, string $yol, bool $webp): void
     } else {
         imagejpeg($im, $yol, 84);
     }
+}
+
+/**
+ * Site logosunu yükler (panel > Ayarlar). Foto hattından ayrıdır: min çözünürlük
+ * şartı yok, işleme yapılmaz; PNG/JPEG/WebP kabul edilir, 2 MB sınırı vardır.
+ * Dönüş: ['ok'=>true,'yol'=>'/uploads/site/logo-xxxx.png'] veya ['ok'=>false,'hata'=>..].
+ */
+function logoYukle(array $dosya): array
+{
+    if (($dosya['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+        return ['ok' => false, 'hata' => 'Logo yüklenemedi.'];
+    }
+    if ($dosya['size'] > 2 * 1024 * 1024) {
+        return ['ok' => false, 'hata' => 'Logo çok büyük (en fazla 2 MB).'];
+    }
+    $bilgi = @getimagesize($dosya['tmp_name']);
+    if ($bilgi === false || !in_array($bilgi['mime'], ['image/png', 'image/jpeg', 'image/webp'], true)) {
+        return ['ok' => false, 'hata' => 'Logo PNG, JPEG veya WebP olmalı.'];
+    }
+    $uzanti = match ($bilgi['mime']) { 'image/png' => 'png', 'image/jpeg' => 'jpg', 'image/webp' => 'webp' };
+    $dizin = UPLOADS_DIR . '/site';
+    if (!is_dir($dizin) && !mkdir($dizin, 0755, true) && !is_dir($dizin)) {
+        return ['ok' => false, 'hata' => 'Yükleme klasörü oluşturulamadı.'];
+    }
+    $ad = 'logo-' . substr(bin2hex(random_bytes(4)), 0, 8) . '.' . $uzanti;
+    if (!hareketEttir($dosya['tmp_name'], $dizin . '/' . $ad)) {
+        return ['ok' => false, 'hata' => 'Logo kaydedilemedi.'];
+    }
+    return ['ok' => true, 'yol' => UPLOADS_URL . '/site/' . $ad];
 }
 
 function fotoUrl(?string $gorece): string

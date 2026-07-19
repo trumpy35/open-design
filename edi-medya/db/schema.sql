@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS sayfalar (
   meta_title VARCHAR(190) NULL,
   meta_description VARCHAR(320) NULL,
   aktif TINYINT(1) NOT NULL DEFAULT 1,
+  menude TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'üst menüde göster',
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_sayfalar_slug (slug)

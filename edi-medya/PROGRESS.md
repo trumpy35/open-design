@@ -47,6 +47,15 @@ Canlı site: https://edimedya.com (aktif) — canonical: non-www, https.
       Meta/Apple/CCBot/Amazon/ByteDance/DeepSeek/Mistral/Cohere)
 - [x] SQLite için updated_at güncellemeleri UPDATE sorgularına eklendi
 
+## Revizyon turu 2 — site tamamen panelden yönetilebilir (backend tamam)
+- [x] Logo yükleme panelden (Ayarlar > Logo: PNG/JPEG/WebP yükle veya kaldır)
+- [x] Şifre değiştirme panelden (Profil & Şifre — phpMyAdmin gerekmez)
+- [x] Hizmet sıralama sürükle-bırak (ünlülerle aynı altyapı; sirala.php tablo
+      whitelist'iyle genelleştirildi)
+- [x] Menü yönetimi: sayfalara "üst menüde göster" seçeneği (menude kolonu);
+      üst menü ve footer artık aktif sayfalardan dinamik kurulur
+- [x] Var olan SQLite kurulumları için otomatik göç (menude kolonu ALTER ile eklenir)
+
 ## Onay bekleyenler
 - DB şeması kilidi (schema.sql incelemesi)
 - Tasarım: onaylı mockup elimizde yok — mevcut tasarım nötr/foto odaklı; mockup gelince

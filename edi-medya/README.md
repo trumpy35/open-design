@@ -22,7 +22,8 @@ planı aşağıda).
    sadece gerekirse `SITE_URL`'i düzenleyin.
 3. `uploads/` ve `veri/` klasörlerinin yazılabilir olduğundan emin olun (0755).
 4. Siteyi açın — veritabanı, şema ve başlangıç içeriği ilk istekte otomatik kurulur.
-5. `/yonetim` → kullanıcı `admin`, şifre `degistir-beni`. **İlk girişte şifreyi değiştirin.**
+5. `/yonetim` → kullanıcı `admin`, şifre `degistir-beni`. **İlk girişte şifreyi
+   Profil & Şifre ekranından değiştirin.**
 
 MySQL'e geçmek isterseniz: `config.php`'de MySQL DSN satırlarını açın ve
 `db/schema.sql` + `db/seed.sql` dosyalarını phpMyAdmin'den import edin.

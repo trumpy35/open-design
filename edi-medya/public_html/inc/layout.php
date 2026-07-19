@@ -30,7 +30,9 @@ function sayfaBasi(array $seo = [], bool $heroVar = false): void
     <nav class="menu" aria-label="Ana menü">
       <a href="/#isimler">İsimler</a>
       <a href="/hizmetler">Hizmetler</a>
-      <a href="/sayfa/hakkimizda">Hakkımızda</a>
+      <?php foreach (menuSayfalari() as $ms): ?>
+        <a href="/sayfa/<?php echo e($ms['slug']); ?>"><?php echo e($ms['baslik']); ?></a>
+      <?php endforeach; ?>
       <a href="/iletisim" class="menu-cta">İletişim</a>
     </nav>
   </div>
@@ -57,10 +59,11 @@ function sayfaSonu(): void
       <p class="alt-not"><?php echo e(ayar('slogan')); ?></p>
     </div>
     <div class="alt-linkler">
-      <a href="/sayfa/hakkimizda">Hakkımızda</a>
       <a href="/hizmetler">Hizmetler</a>
       <a href="/iletisim">İletişim</a>
-      <a href="/sayfa/kvkk">KVKK</a>
+      <?php foreach (aktifSayfalar() as $as): ?>
+        <a href="/sayfa/<?php echo e($as['slug']); ?>"><?php echo e($as['baslik']); ?></a>
+      <?php endforeach; ?>
     </div>
     <div class="alt-sosyal">
       <?php foreach ($sosyal as $ad => $url): if ($url !== ''): ?>

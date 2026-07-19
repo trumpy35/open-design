@@ -20,6 +20,10 @@ sayfaBasi([
     'title' => trim((string)$sayfa['meta_title']) !== '' ? $sayfa['meta_title'] : $sayfa['baslik'] . ' | ' . ayar('site_adi'),
     'description' => $sayfa['meta_description'] ?? '',
     'canonical' => rtrim(SITE_URL, '/') . '/sayfa/' . $sayfa['slug'],
+    'jsonld' => [breadcrumbSemasi([
+        ['name' => 'Anasayfa', 'url' => rtrim(SITE_URL, '/') . '/'],
+        ['name' => $sayfa['baslik']],
+    ])],
 ]);
 ?>
 

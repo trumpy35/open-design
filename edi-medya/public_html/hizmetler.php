@@ -7,6 +7,7 @@ sayfaBasi([
     'title' => 'Hizmetler | ' . ayar('site_adi', 'Edi Medya'),
     'description' => 'Ünlü iş birlikleri, reklam filmi cast yönetimi, sosyal medya kampanyaları ve etkinlik organizasyonu: ' . ayar('site_adi', 'Edi Medya') . ' hizmetleri.',
     'canonical' => rtrim(SITE_URL, '/') . '/hizmetler',
+    'jsonld' => $hizmetler ? [hizmetKatalogSemasi($hizmetler)] : [],
 ]);
 ?>
 

@@ -1,0 +1,7 @@
+# Veri dizini web'den erişime tamamen kapalı (SQLite dosyası burada durur).
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Deny from all
+</IfModule>

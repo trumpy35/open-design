@@ -1,3 +1,5 @@
 public_html/inc/config.php
 public_html/uploads/*
 !public_html/uploads/.gitkeep
+veri/*
+!veri/.htaccess

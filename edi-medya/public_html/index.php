@@ -9,6 +9,7 @@ sayfaBasi([
     'description' => ayar('site_aciklama'),
     'canonical' => rtrim(SITE_URL, '/') . '/',
     'og_image' => $hero ? fotoUrl($hero['foto_detay']) : '',
+    'jsonld' => $unluler ? [unluListesiSemasi($unluler)] : [],
 ], true);
 ?>
 

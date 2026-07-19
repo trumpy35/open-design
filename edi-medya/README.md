@@ -1,26 +1,31 @@
 # Edi Medya — Yeni Site
 
-PHP 8 + MySQL, framework'süz; cPanel shared hosting hedefli. Yönetim paneli: `/yonetim`.
-Canlı site: https://edimedya.com (mevcut site aktif — geçiş planı aşağıda).
+PHP 8, framework'süz; cPanel shared hosting hedefli. Varsayılan depolama **SQLite**
+(sıfır kurulum — DB ilk istekte otomatik oluşur); MySQL isteğe bağlı. Yönetim
+paneli: `/yonetim`. Canlı site: https://edimedya.com (mevcut site aktif — geçiş
+planı aşağıda).
 
 ## Dizinler
 
 - `public_html/` — site kökü (cPanel'de `public_html`'e kopyalanır)
-  - `inc/` — config, DB (PDO), yardımcılar, SEO katmanı
+  - `inc/` — config, DB (PDO), otomatik kurulum, yardımcılar, SEO katmanı
   - `yonetim/` — yönetim paneli
   - `uploads/unluler/{orijinal,grid,detay}` — foto işleme çıktıları (runtime'da oluşur)
-- `db/schema.sql` — MySQL şeması, `db/seed.sql` — başlangıç verisi
+- `veri/` — SQLite dosyası burada oluşur (web kökünün DIŞINDA tutulur)
+- `db/schema.sql` + `db/seed.sql` — yalnızca MySQL'e geçilirse gerekir
 
-## Kurulum (cPanel)
+## Kurulum (cPanel) — hızlı yol (SQLite, SQL adımı YOK)
 
-1. cPanel'de MySQL veritabanı + kullanıcı oluşturun; `db/schema.sql` ve `db/seed.sql`
-   dosyalarını phpMyAdmin'den içe aktarın.
-2. `public_html/` içeriğini sitenin köküne yükleyin.
-3. `inc/config.sample.php` → `inc/config.php` kopyalayın, DB bilgilerini girin.
-4. `uploads/` klasörünün yazılabilir olduğundan emin olun (0755, PHP kullanıcısı sahipli).
-5. `/yonetim` → kullanıcı `admin`, şifre `degistir-beni`. **İlk girişte şifreyi değiştirin**
-   (şimdilik: phpMyAdmin'de `kullanicilar.sifre_hash` alanına yeni
-   `password_hash('yeni-sifre', PASSWORD_DEFAULT)` çıktısını yazın).
+1. `public_html/` içeriğini sitenin köküne, `veri/` klasörünü bir üst dizine
+   (home dizininize, `public_html`'in yanına) yükleyin.
+2. `inc/config.sample.php` → `inc/config.php` kopyalayın. Varsayılanlar yeterli;
+   sadece gerekirse `SITE_URL`'i düzenleyin.
+3. `uploads/` ve `veri/` klasörlerinin yazılabilir olduğundan emin olun (0755).
+4. Siteyi açın — veritabanı, şema ve başlangıç içeriği ilk istekte otomatik kurulur.
+5. `/yonetim` → kullanıcı `admin`, şifre `degistir-beni`. **İlk girişte şifreyi değiştirin.**
+
+MySQL'e geçmek isterseniz: `config.php`'de MySQL DSN satırlarını açın ve
+`db/schema.sql` + `db/seed.sql` dosyalarını phpMyAdmin'den import edin.
 
 ## Kritik davranışlar
 

@@ -36,6 +36,17 @@ Canlı site: https://edimedya.com (aktif) — canonical: non-www, https.
 - [x] Render smoke testi (SQLite ile: anasayfa, detay, panel login, KVKK reddi, sıralama AJAX)
 - [ ] Canlıya deploy — **ONAY NOKTASI** (edimedya.com aktif; geçiş planı README'de)
 
+## Revizyon turu — hızlı kurulum + SEO/GEO tam performans
+- [x] Varsayılan depolama SQLite'a alındı: `veri/edimedya.sqlite`, ilk istekte
+      otomatik şema + seed (`inc/kurulum.php`) — phpMyAdmin/SQL import adımı kalktı
+- [x] MySQL isteğe bağlı yol olarak korundu (`db/schema.sql` + `db/seed.sql`)
+- [x] SEO/GEO genişletme: WebSite JSON-LD site genelinde, ItemList (anasayfa),
+      BreadcrumbList (detay + sabit sayfalar), OfferCatalog/Service (hizmetler),
+      og:locale + Twitter Card etiketleri, `og:type=profile` (ünlü detay)
+- [x] robots.txt AI bot kapsamı genişletildi (OpenAI/Anthropic/Perplexity/Google/
+      Meta/Apple/CCBot/Amazon/ByteDance/DeepSeek/Mistral/Cohere)
+- [x] SQLite için updated_at güncellemeleri UPDATE sorgularına eklendi
+
 ## Onay bekleyenler
 - DB şeması kilidi (schema.sql incelemesi)
 - Tasarım: onaylı mockup elimizde yok — mevcut tasarım nötr/foto odaklı; mockup gelince

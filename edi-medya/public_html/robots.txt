@@ -1,13 +1,23 @@
-# Edi Medya — AI botlarına açık (GEO)
+# Edi Medya — arama motorlarına ve AI botlarına açık (SEO + GEO)
 User-agent: *
 Allow: /
 Disallow: /yonetim/
 Disallow: /inc/
 
+# OpenAI
 User-agent: GPTBot
 Allow: /
 Disallow: /yonetim/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /yonetim/
+
+# Anthropic
 User-agent: ClaudeBot
 Allow: /
 Disallow: /yonetim/
@@ -16,14 +26,62 @@ User-agent: Claude-Web
 Allow: /
 Disallow: /yonetim/
 
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /yonetim/
+
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 Disallow: /yonetim/
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /yonetim/
+
+# Google AI
 User-agent: Google-Extended
 Allow: /
 
+User-agent: Google-CloudVertexBot
+Allow: /
+
+# Meta
+User-agent: meta-externalagent
+Allow: /
+Disallow: /yonetim/
+
+# Apple
+User-agent: Applebot-Extended
+Allow: /
+
+# Common Crawl (LLM eğitim verisi)
 User-agent: CCBot
+Allow: /
+Disallow: /yonetim/
+
+# Diğer AI asistanları
+User-agent: cohere-ai
+Allow: /
+Disallow: /yonetim/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: Bytespider
+Allow: /
+Disallow: /yonetim/
+
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /yonetim/
+
+User-agent: MistralAI-User
 Allow: /
 Disallow: /yonetim/
 

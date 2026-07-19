@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($id > 0) {
-        $sql = 'UPDATE unluler SET ad=?, slug=?, alan=?, bio=?, meta_description=?, izin_tarihi=?, aktif=?';
+        $sql = 'UPDATE unluler SET ad=?, slug=?, alan=?, bio=?, meta_description=?, izin_tarihi=?, aktif=?, updated_at=CURRENT_TIMESTAMP';
         $degerler = [$ad, $slug, $alan, $bio, $metaDesc, $izin, $aktif];
         foreach ($fotoAlanlar as $kolon => $deger) {
             $sql .= ", $kolon=?";

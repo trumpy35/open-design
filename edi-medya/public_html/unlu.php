@@ -21,7 +21,15 @@ sayfaBasi([
     'description' => $desc,
     'canonical' => rtrim(SITE_URL, '/') . '/unlu/' . $unlu['slug'],
     'og_image' => fotoUrl($unlu['foto_detay']),
-    'jsonld' => [personSemasi($unlu)],
+    'og_type' => 'profile',
+    'jsonld' => [
+        personSemasi($unlu),
+        breadcrumbSemasi([
+            ['name' => 'Anasayfa', 'url' => rtrim(SITE_URL, '/') . '/'],
+            ['name' => 'İsimler', 'url' => rtrim(SITE_URL, '/') . '/#isimler'],
+            ['name' => $unlu['ad']],
+        ]),
+    ],
 ]);
 ?>
 

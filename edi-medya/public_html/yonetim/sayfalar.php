@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ((int)$st->fetchColumn() > 0) {
             flash('hata', "'$slug' adresi başka bir sayfada kullanılıyor.");
         } elseif ($id > 0) {
-            db()->prepare('UPDATE sayfalar SET slug=?, baslik=?, icerik=?, meta_title=?, meta_description=?, aktif=? WHERE id=?')
+            db()->prepare('UPDATE sayfalar SET slug=?, baslik=?, icerik=?, meta_title=?, meta_description=?, aktif=?, updated_at=CURRENT_TIMESTAMP WHERE id=?')
                 ->execute([$slug, $baslik, $icerik, $metaTitle, $metaDesc, $aktif, $id]);
             flash('mesaj', 'Sayfa güncellendi.');
         } else {
